@@ -9,4 +9,4 @@
 
 The [profile README](profile/README.md) is the front door to SplitStamp on GitHub. Its animated mark opens a timing aperture around the pulse. The [public artwork](profile/assets/) also supplies the product README, including the sampling animation and its still frame.
 
-[View the organization](https://github.com/splitstamp) · [Explore the project](https://github.com/splitstamp/splitstamp)
+[View the organization](https://github.com/splitstamp) · [Open the landing page](https://splitstamp.com/)
