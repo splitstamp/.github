@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 880 212" width="880" height="212" role="img" aria-labelledby="title desc">
+  <title id="title">SplitStamp</title>
+  <desc id="desc">Two red timing bars glow between the silver plates of the SplitStamp mark. Beside the wordmark, a red pulse travels across a stack of waveform traces.</desc>
+  <defs>
+    <linearGradient id="field" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#101012"/><stop offset=".56" stop-color="#0b0b0e"/><stop offset="1" stop-color="#141013"/>
+    </linearGradient>
+    <radialGradient id="ember">
+      <stop stop-color="#b8312a" stop-opacity=".28"/><stop offset="1" stop-color="#8e1013" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#fffefa"/><stop offset=".54" stop-color="#e1dedd"/><stop offset="1" stop-color="#a9a6a7"/>
+    </linearGradient>
+    <linearGradient id="bars" x1="0" y1="0" x2=".3" y2="1">
+      <stop stop-color="#ffb6a0"/><stop offset=".22" stop-color="#ff5740"/><stop offset=".68" stop-color="#ff342a"/><stop offset="1" stop-color="#f01c24"/>
+    </linearGradient>
+    <linearGradient id="front" gradientUnits="userSpaceOnUse" x1="0" y1="-76" x2="0" y2="35">
+      <stop stop-color="#f22c27"/><stop offset=".43" stop-color="#9e171a"/>
+      <stop offset=".75" stop-color="#3c1014"/><stop offset="1" stop-color="#100d10"/>
+    </linearGradient>
+    <linearGradient id="fade-ends">
+      <stop stop-color="black"/><stop offset=".15" stop-color="white"/><stop offset=".91" stop-color="white"/><stop offset="1" stop-color="black"/>
+    </linearGradient>
+    <mask id="field-window" maskUnits="userSpaceOnUse" x="447" y="0" width="433" height="212">
+      <rect x="447" width="433" height="212" fill="url(#fade-ends)"/>
+    </mask>
+    <linearGradient id="fade-base" x2="0" y2="1">
+      <stop offset=".88" stop-color="white"/><stop offset="1" stop-color="black"/>
+    </linearGradient>
+    <mask id="base-window" maskUnits="userSpaceOnUse" x="0" y="-148" width="440" height="180">
+      <rect y="-148" width="440" height="180" fill="url(#fade-base)"/>
+    </mask>
+    <filter id="bloom" x="-50%" y="-100%" width="200%" height="300%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <path id="trace" pathLength="100" d="M0 0 C18 0 22 -2 33 -1 S48 2 58 0
+      S70 -3 77 -2 Q83 -2 87 -7 L92 -11 Q96 -14 99 -4
+      T113 1 L121 0 Q128 0 132 -5 L142 -25 L153 -70
+      Q155 -80 158 -76 Q160 -74 162 -65 L171 -19
+      Q174 -3 179 7 L183 14 Q186 18 189 12 L196 -7 Q199 -17 203 -13
+      L211 -2 Q215 3 222 2 L237 -2 Q244 -5 250 -2
+      T269 1 Q282 -2 292 0 T319 0 Q338 -1 354 0 H423"/>
+    <path id="curtain" d="M0 0 C18 0 22 -2 33 -1 S48 2 58 0
+      S70 -3 77 -2 Q83 -2 87 -7 L92 -11 Q96 -14 99 -4
+      T113 1 L121 0 Q128 0 132 -5 L142 -25 L153 -70
+      Q155 -80 158 -76 Q160 -74 162 -65 L171 -19
+      Q174 -3 179 7 L183 14 Q186 18 189 12 L196 -7 Q199 -17 203 -13
+      L211 -2 Q215 3 222 2 L237 -2 Q244 -5 250 -2
+      T269 1 Q282 -2 292 0 T319 0 Q338 -1 354 0 H423 V32 H0 Z"/>
+    <g id="slice">
+      <use xlink:href="#curtain" stroke="none"/>
+      <use xlink:href="#trace" fill="none"/>
+    </g>
+    <g id="timing-bars">
+      <path d="M 38,84 54,62 H 81 L 65,84 Z"/>
+      <path d="M 71,90 87,68 H 114 L 98,90 Z"/>
+    </g>
+  </defs>
+  <style>
+    .traveller { opacity: 0; stroke-dasharray: 9 91; stroke-dashoffset: -36; }
+    @media (prefers-reduced-motion: no-preference) {
+      .traveller { animation: travel 4.8s linear infinite; }
+      .upper { animation: lift 4.8s ease-in-out infinite; }
+      .lower { animation: drop 4.8s ease-in-out infinite; }
+      .echo { animation: echo 4.8s var(--lag) ease-out infinite; }
+      @keyframes echo {
+        0%, 27%, 52%, 100% { stroke: currentColor; }
+        36% { stroke: #ff9b7f; }
+      }
+      @keyframes travel {
+        0% { stroke-dashoffset: 10; opacity: 0; }
+        8% { opacity: 1; }
+        78% { stroke-dashoffset: -93; opacity: 1; }
+        86%, 100% { stroke-dashoffset: -99; opacity: 0; }
+      }
+      @keyframes lift { 0%, 62%, 100% { transform: none; } 22%, 32% { transform: translate(3px,-4px); } }
+      @keyframes drop { 0%, 62%, 100% { transform: none; } 22%, 32% { transform: translate(-3px,4px); } }
+    }
+  </style>
+
+  <rect width="880" height="212" rx="5" fill="url(#field)"/>
+  <ellipse cx="672" cy="112" rx="210" ry="98" fill="url(#ember)"/>
+  <g mask="url(#field-window)">
+    <g transform="translate(447 148)" mask="url(#base-window)" stroke-linejoin="round">
+      <use xlink:href="#slice" transform="translate(48.6 -50.4) scale(1 0.677)" fill="#100e10" class="echo" color="#605b61" stroke="currentColor" stroke-width="1.05" style="--lag: 810ms"/>
+      <use xlink:href="#slice" transform="translate(45.9 -47.6) scale(1 0.703)" fill="#100e10" class="echo" color="#67585e" stroke="currentColor" stroke-width="1.05" style="--lag: 765ms"/>
+      <use xlink:href="#slice" transform="translate(43.2 -44.8) scale(1 0.732)" fill="#100e10" class="echo" color="#6e565b" stroke="currentColor" stroke-width="1.05" style="--lag: 720ms"/>
+      <use xlink:href="#slice" transform="translate(40.5 -42.0) scale(1 0.762)" fill="#100e10" class="echo" color="#765358" stroke="currentColor" stroke-width="1.05" style="--lag: 675ms"/>
+      <use xlink:href="#slice" transform="translate(37.8 -39.2) scale(1 0.792)" fill="#100e10" class="echo" color="#7d5155" stroke="currentColor" stroke-width="1.05" style="--lag: 630ms"/>
+      <use xlink:href="#slice" transform="translate(35.1 -36.4) scale(1 0.823)" fill="#100e10" class="echo" color="#844e52" stroke="currentColor" stroke-width="1.05" style="--lag: 585ms"/>
+      <use xlink:href="#slice" transform="translate(32.4 -33.6) scale(1 0.852)" fill="#100e10" class="echo" color="#8b4b4f" stroke="currentColor" stroke-width="1.05" style="--lag: 540ms"/>
+      <use xlink:href="#slice" transform="translate(29.7 -30.8) scale(1 0.88)" fill="#100e10" class="echo" color="#93494c" stroke="currentColor" stroke-width="1.05" style="--lag: 495ms"/>
+      <use xlink:href="#slice" transform="translate(27.0 -28.0) scale(1 0.906)" fill="#100e10" class="echo" color="#9a4649" stroke="currentColor" stroke-width="1.05" style="--lag: 450ms"/>
+      <use xlink:href="#slice" transform="translate(24.3 -25.2) scale(1 0.929)" fill="#100e10" class="echo" color="#a14446" stroke="currentColor" stroke-width="1.05" style="--lag: 405ms"/>
+      <use xlink:href="#slice" transform="translate(21.6 -22.4) scale(1 0.949)" fill="#100e10" class="echo" color="#a84142" stroke="currentColor" stroke-width="1.05" style="--lag: 360ms"/>
+      <use xlink:href="#slice" transform="translate(18.9 -19.6) scale(1 0.965)" fill="#100e10" class="echo" color="#af3e3f" stroke="currentColor" stroke-width="1.05" style="--lag: 315ms"/>
+      <use xlink:href="#slice" transform="translate(16.2 -16.8) scale(1 0.978)" fill="#100e10" class="echo" color="#b73c3c" stroke="currentColor" stroke-width="1.05" style="--lag: 270ms"/>
+      <use xlink:href="#slice" transform="translate(13.5 -14.0) scale(1 0.988)" fill="#100e10" class="echo" color="#be3939" stroke="currentColor" stroke-width="1.05" style="--lag: 225ms"/>
+      <use xlink:href="#slice" transform="translate(10.8 -11.2) scale(1 0.994)" fill="#100e10" class="echo" color="#c53636" stroke="currentColor" stroke-width="1.05" style="--lag: 180ms"/>
+      <use xlink:href="#slice" transform="translate(8.1 -8.4) scale(1 0.998)" fill="#100e10" class="echo" color="#cc3433" stroke="currentColor" stroke-width="1.05" style="--lag: 135ms"/>
+      <use xlink:href="#slice" transform="translate(5.4 -5.6) scale(1 1.0)" fill="#100e10" class="echo" color="#d43130" stroke="currentColor" stroke-width="1.05" style="--lag: 90ms"/>
+      <use xlink:href="#slice" transform="translate(2.7 -2.8) scale(1 1.0)" fill="#100e10" class="echo" color="#db2f2d" stroke="currentColor" stroke-width="1.05" style="--lag: 45ms"/>
+      <use xlink:href="#curtain" fill="url(#front)"/>
+      <g fill="none">
+        <use xlink:href="#trace" stroke="#ff2927" stroke-width="8" opacity=".68" filter="url(#bloom)"/>
+        <use xlink:href="#trace" stroke="#ff5542" stroke-width="3.2"/>
+        <use xlink:href="#trace" stroke="#ffc3a5" stroke-width=".85"/>
+        <use class="traveller" xlink:href="#trace" stroke="#fff0d8" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+
+  <g transform="translate(20 41) scale(.69)">
+    <g transform="translate(20 20)">
+      <path class="upper" fill="url(#metal)" d="M 6,69 42,19 H 138 L 122,41 H 53 L 34,69 Z"/>
+      <path class="lower" fill="url(#metal)" d="M 146,83 110,133 H 14 L 30,111 H 99 L 118,83 Z"/>
+      <use xlink:href="#timing-bars" fill="#ff3026" opacity=".78" filter="url(#bloom)"/>
+      <use xlink:href="#timing-bars" fill="url(#bars)"/>
+    </g>
+    <path fill="#f4f1ee" d="m 252.25781,106.55469 q 0,8.89453 -6.61719,13.62109 -6.57421,4.6836 -19.33593,4.6836 -11.64453,0 -18.26172,-4.125 -6.61719,-4.125 -8.50781,-12.50391 l 12.24609,-2.01953 q 1.24609,4.8125 4.85547,7.0039 3.60937,2.14844 10.01172,2.14844 13.27734,0 13.27734,-8.07812 0,-2.57813 -1.54687,-4.25391 -1.50391,-1.67578 -4.29688,-2.79297 -2.75,-1.117186 -10.61328,-2.70703 -6.78906,-1.589844 -9.45313,-2.535156 -2.66406,-0.988282 -4.8125,-2.277344 -2.14843,-1.332031 -3.65234,-3.179688 -1.50391,-1.847656 -2.36328,-4.339843 -0.81641,-2.492188 -0.81641,-5.714844 0,-8.207031 6.14453,-12.546875 6.1875,-4.382813 17.96094,-4.382813 11.25781,0 16.88672,3.523438 5.67188,3.523437 7.30469,11.644531 l -12.28906,1.675781 q -0.94532,-3.910156 -3.86719,-5.886718 -2.87891,-1.976563 -8.29297,-1.976563 -11.51563,0 -11.51563,7.21875 0,2.363281 1.20313,3.867188 1.24609,1.503906 3.65234,2.578125 2.40625,1.03125 9.75391,2.621093 8.72266,1.847657 12.46094,3.4375 3.78125,1.546875 5.97265,3.652344 2.19141,2.0625 3.35157,4.984375 1.16015,2.878909 1.16015,6.660159 z m 49.58203,-6.01563 q 0,11.64453 -4.68359,18.00391 -4.64063,6.31641 -13.14844,6.31641 -4.89844,0 -8.55078,-2.10547 -3.60937,-2.14844 -5.54297,-6.14453 h -0.25781 q 0.25781,1.28906 0.25781,7.82031 v 17.83203 H 257.83984 V 88.207031 q 0,-6.574219 -0.34375,-10.699219 h 11.73047 q 0.21485,0.773438 0.34375,3.050782 0.17188,2.277343 0.17188,4.511718 h 0.17187 q 4.08203,-8.550781 14.86719,-8.550781 8.12109,0 12.58984,6.273438 4.46875,6.230468 4.46875,17.746091 z m -12.58984,0 q 0,-15.640623 -9.58203,-15.640623 -4.8125,0 -7.39063,4.210938 -2.53515,4.210937 -2.53515,11.773435 0,7.51953 2.53515,11.64453 2.57813,4.08204 7.30469,4.08204 9.66797,0 9.66797,-16.07032 z M 307.59375,124 V 60.234375 h 12.07422 V 124 Z m 20.44922,-54.871094 v -8.894531 h 12.07422 v 8.894531 z m 0,54.871094 V 77.507812 h 12.07422 V 124 Z m 32.35156,0.77344 q -5.32812,0 -8.20703,-2.87891 -2.87891,-2.92187 -2.87891,-8.80859 V 85.671875 h -5.88672 v -8.164063 h 6.48829 l 3.78125,-10.914062 h 7.5625 v 10.914062 h 8.80859 v 8.164063 h -8.80859 v 24.148435 q 0,3.39453 1.28906,5.02735 1.28906,1.58984 3.99609,1.58984 1.41797,0 4.03906,-0.60156 v 7.47656 q -4.46875,1.46094 -10.18359,1.46094 z m 62.51563,-18.21875 q 0,8.89453 -6.61719,13.62109 -6.57422,4.6836 -19.33594,4.6836 -11.64453,0 -18.26172,-4.125 -6.61719,-4.125 -8.50781,-12.50391 l 12.24609,-2.01953 q 1.2461,4.8125 4.85547,7.0039 3.60938,2.14844 10.01172,2.14844 13.27734,0 13.27734,-8.07812 0,-2.57813 -1.54687,-4.25391 -1.50391,-1.67578 -4.29688,-2.79297 -2.75,-1.117186 -10.61328,-2.70703 -6.78906,-1.589844 -9.45312,-2.535156 -2.66406,-0.988282 -4.8125,-2.277344 -2.14844,-1.332031 -3.65235,-3.179688 -1.5039,-1.847656 -2.36328,-4.339843 -0.8164,-2.492188 -0.8164,-5.714844 0,-8.207031 6.14453,-12.546875 6.1875,-4.382813 17.96094,-4.382813 11.25781,0 16.88671,3.523438 5.67188,3.523437 7.30469,11.644531 l -12.28906,1.675781 q -0.94531,-3.910156 -3.86719,-5.886718 -2.8789,-1.976563 -8.29297,-1.976563 -11.51562,0 -11.51562,7.21875 0,2.363281 1.20312,3.867188 1.2461,1.503906 3.65235,2.578125 2.40625,1.03125 9.7539,2.621093 8.72266,1.847657 12.46094,3.4375 3.78125,1.546875 5.97266,3.652344 2.1914,2.0625 3.35156,4.984375 1.16016,2.878909 1.16016,6.660159 z m 17.48437,18.21875 q -5.32812,0 -8.20703,-2.87891 -2.87891,-2.92187 -2.87891,-8.80859 V 85.671875 h -5.88672 v -8.164063 h 6.48829 l 3.78125,-10.914062 h 7.5625 v 10.914062 h 8.80859 v 8.164063 h -8.80859 v 24.148435 q 0,3.39453 1.28906,5.02735 1.28906,1.58984 3.99609,1.58984 1.41797,0 4.03906,-0.60156 v 7.47656 q -4.46875,1.46094 -10.18359,1.46094 z m 24.14453,0.0859 q -6.74609,0 -10.52734,-3.65235 -3.78125,-3.69531 -3.78125,-10.35547 0,-7.21875 4.68359,-10.999998 4.72656,-3.78125 13.66406,-3.867187 L 478.58984,95.8125 v -2.363281 q 0,-4.554688 -1.58984,-6.746094 -1.58984,-2.234375 -5.19922,-2.234375 -3.35156,0 -4.94141,1.546875 -1.54687,1.503906 -1.93359,5.027344 l -12.58984,-0.601563 q 1.16015,-6.789062 6.1875,-10.269531 5.07031,-3.523438 13.79297,-3.523438 8.80859,0 13.57812,4.339844 4.76953,4.339844 4.76953,12.332031 V 110.25 q 0,3.91016 0.85938,5.41406 0.90234,1.46094 2.96484,1.46094 1.375,0 2.66406,-0.25781 v 6.53125 q -1.07422,0.25781 -1.93359,0.47265 -0.85938,0.21485 -1.71875,0.34375 -0.85938,0.12891 -1.84766,0.21485 -0.94531,0.0859 -2.23437,0.0859 -4.55469,0 -6.7461,-2.23438 -2.14843,-2.23437 -2.57812,-6.57422 h -0.25781 q -5.07032,9.15235 -15.29688,9.15235 z m 14.05078,-22.38672 -6.1875,0.0859 q -4.21093,0.17188 -5.97265,0.94532 -1.76172,0.73047 -2.70703,2.27734 -0.90235,1.54688 -0.90235,4.125 0,3.30859 1.50391,4.94141 1.54687,1.58984 4.08203,1.58984 2.83594,0 5.15625,-1.54687 2.36328,-1.54688 3.69531,-4.25391 1.33203,-2.75 1.33203,-5.80078 z M 526.10937,124 V 97.917969 q 0,-12.246094 -7.04687,-12.246094 -3.65234,0 -5.97266,3.738281 -2.27734,3.738281 -2.27734,9.667969 V 124 H 498.73828 V 87.90625 q 0,-3.738281 -0.12891,-6.101563 -0.0859,-2.40625 -0.21484,-4.296875 h 11.51563 q 0.1289,0.816407 0.34375,4.382813 0.21484,3.523437 0.21484,4.855469 h 0.17187 q 2.23438,-5.328125 5.54297,-7.734375 3.35157,-2.40625 7.99219,-2.40625 10.65625,0 12.93359,10.140625 h 0.25782 q 2.36328,-5.414063 5.67187,-7.777344 3.3086,-2.363281 8.42188,-2.363281 6.78906,0 10.35547,4.640625 3.5664,4.597656 3.5664,13.234375 V 124 H 553.39453 V 97.917969 q 0,-12.246094 -7.04687,-12.246094 -3.52344,0 -5.80079,3.4375 -2.23437,3.394531 -2.44921,9.410156 V 124 Z m 90.875,-23.46094 q 0,11.64453 -4.68359,18.00391 -4.64062,6.31641 -13.14844,6.31641 -4.89843,0 -8.55078,-2.10547 -3.60937,-2.14844 -5.54297,-6.14453 h -0.25781 q 0.25781,1.28906 0.25781,7.82031 v 17.83203 H 572.98437 V 88.207031 q 0,-6.574219 -0.34375,-10.699219 h 11.73047 q 0.21485,0.773438 0.34375,3.050782 0.17188,2.277343 0.17188,4.511718 h 0.17187 q 4.08203,-8.550781 14.86719,-8.550781 8.12109,0 12.58984,6.273438 4.46875,6.230468 4.46875,17.746091 z m -12.58984,0 q 0,-15.640623 -9.58203,-15.640623 -4.8125,0 -7.39063,4.210938 -2.53515,4.210937 -2.53515,11.773435 0,7.51953 2.53515,11.64453 2.57813,4.08204 7.30469,4.08204 9.66797,0 9.66797,-16.07032 z"/>
+  </g>
+</svg>
