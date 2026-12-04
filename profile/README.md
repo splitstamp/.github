@@ -5,6 +5,6 @@
   <img src="https://raw.githubusercontent.com/splitstamp/.github/main/profile/assets/lockup-light.gif" width="288" alt="SplitStamp">
 </picture>
 
-We’re building an MIT-licensed time-series database and visual explorer for the moment a robot does something you can’t explain. Put two signals on one clock and see what changed, on the robot or back at your desk.
+**Analytics for iPad kids.** Why did a creature take so long to move? We’re building SplitStamp to put game AI decisions and server events on one timeline. A stamp marks when something happened. The split is the time between two stamps.
 
 [Explore the project](https://github.com/splitstamp/splitstamp) · [splitstamp.com](https://splitstamp.com)
